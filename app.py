@@ -9,6 +9,12 @@ load_dotenv(ROOT / '.env')
 st.set_page_config(page_title='PharmaNexus AI', page_icon='💊', layout='wide')
 style()
 init_db()
+
+import os
+from database.seed import seed_db
+
+if os.getenv("AUTO_SEED_DEMO", "false").lower() == "true":
+    seed_db()
 PAGES = {'Overview':'Management intelligence and operational priorities','Lead Inbox':'Capture, import and manage business inquiries','Lead Intelligence':'Extract, review and qualify leads','Smart Assignment':'Optimize representative capacity and review allocations','Opportunities':'Track the sales lifecycle and follow-up deadlines','AI Copilot':'Grounded internal preparation and next actions','Compliance Center':'Review policies, permissions and audit decisions','Settings':'Local environment and representative directory'}
 st.sidebar.title('PharmaNexus AI')
 st.sidebar.caption('INTELLIGENT SALES OPERATIONS')
