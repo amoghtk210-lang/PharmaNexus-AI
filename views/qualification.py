@@ -42,6 +42,16 @@ def render():
     st.caption('Recalculate all New and Qualified records from their saved factors. Later stages are untouched.')
     if st.button('Qualify all eligible leads',key='qual_batch'):
         try:
-            st.write(qualify_batch())
+            
+            result = qualify_batch()
+
+            st.success("Batch qualification completed!")
+
+            c1, c2, c3 = st.columns(3)
+
+            c1.metric("Qualified", result["qualified"])
+            c2.metric("Incomplete", result["incomplete"])
+            c3.metric("Skipped", result["skipped"])
+
         except (ValueError,sqlite3.Error) as exc:
             st.error(str(exc))
