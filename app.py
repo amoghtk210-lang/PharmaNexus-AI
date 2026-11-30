@@ -15,11 +15,11 @@ from database.seed import seed_db
 
 if os.getenv("AUTO_SEED_DEMO", "false").lower() == "true":
     seed_db()
-PAGES = {'Overview':'Management intelligence and operational priorities','Lead Inbox':'Capture, import and manage business inquiries','Lead Intelligence':'Extract, review and qualify leads','Smart Assignment':'Optimize representative capacity and review allocations','Opportunities':'Track the sales lifecycle and follow-up deadlines','AI Copilot':'Grounded internal preparation and next actions','Compliance Center':'Review policies, permissions and audit decisions','Settings':'Local environment and representative directory'}
+PAGES = {'Home':'Introduction to PharmaNexus AI','Overview':'Management intelligence and operational priorities','Lead Inbox':'Capture, import and manage business inquiries','Lead Intelligence':'Extract, review and qualify leads','Smart Assignment':'Optimize representative capacity and review allocations','Opportunities':'Track the sales lifecycle and follow-up deadlines','AI Copilot':'Grounded internal preparation and next actions','Compliance Center':'Review policies, permissions and audit decisions','Settings':'Local environment and representative directory'}
 st.sidebar.title('PharmaNexus AI')
 st.sidebar.caption('INTELLIGENT SALES OPERATIONS')
 st.sidebar.divider()
-page = st.sidebar.radio('Navigation', list(PAGES))
+page = st.sidebar.radio('Navigation', list(PAGES), key='pn_navigation')
 st.sidebar.divider()
 st.sidebar.caption('V1.3.0 • Local demonstration')
 st.sidebar.caption('Fictional records only · No external messaging · No authentication')
@@ -213,7 +213,112 @@ else:
     st.caption(PAGES[page])
 
 st.warning('Demonstration only. No authenticated roles or real customer data.')
-if page == 'Overview':
+
+if page == 'Home':
+    st.title("Welcome to PharmaNexus AI")
+    st.subheader("Smarter leads. Stronger connections.")
+
+    st.write("""
+    PharmaNexus AI is an intelligent pharmaceutical sales
+    operations platform designed to simplify lead management,
+    optimize representative allocation and support
+    compliance-aware business decisions.
+    """)
+
+    def open_dashboard():
+        st.session_state['pn_navigation'] = 'Overview'
+
+    st.button(
+        "Explore Dashboard →",
+        type="primary",
+        on_click=open_dashboard
+    )
+
+    st.divider()
+    st.header("Our Vision")
+
+    st.write("""
+    To transform pharmaceutical sales operations through
+    explainable intelligence, efficient resource allocation
+    and transparent decision-making.
+    """)
+
+    st.header("Why PharmaNexus?")
+
+    st.write("""
+    Pharmaceutical companies face challenges in managing
+    customer inquiries, identifying valuable opportunities,
+    assigning suitable representatives and ensuring
+    compliance-aware engagement.
+
+    PharmaNexus brings these processes together into
+    one integrated platform.
+    """)
+
+    st.divider()
+    st.header("Core Features")
+
+    features = [
+        ("🧠 Lead Intelligence",
+         "Capture, enrich, detect duplicates and qualify leads using explainable scoring."),
+
+        ("🎯 Smart Assignment",
+         "Optimize representative allocation based on expertise, territory, priority and capacity."),
+
+        ("🛡️ Compliance Firewall",
+         "Seven policy checks and human review before simulated customer engagement."),
+
+        ("📈 Opportunity Management",
+         "Manage sales opportunities, interactions and follow-up deadlines."),
+
+        ("👥 Executive Planning",
+         "Identify workforce shortages and simulate alternative staffing decisions."),
+
+        ("✨ Grounded AI Copilot",
+         "Offline lead summaries, meeting preparation and rule-based next-action recommendations.")
+    ]
+
+    for i in range(0, len(features), 2):
+        cols = st.columns(2)
+
+        for col, feature in zip(cols, features[i:i+2]):
+            with col:
+                with st.container(border=True):
+                    st.subheader(feature[0])
+                    st.write(feature[1])
+
+    st.divider()
+    st.header("How It Works")
+
+    st.info("""
+    Lead Capture → Enrichment → Qualification →
+    Smart Assignment → Compliance Review →
+    Opportunity Management → Analytics
+    """)
+
+    st.header("PharmaNexus at a Glance")
+
+    a, b, c = st.columns(3)
+    a.metric("Automated Tests Passed", 152)
+    b.metric("Core Functional Pages", 8)
+    c.metric("Compliance Checks", 7)
+
+    st.divider()
+    st.header("Technology Stack")
+
+    st.write("""
+    Python · Streamlit · SQLite · SciPy · NumPy ·
+    Pandas · RapidFuzz · Plotly
+    """)
+
+    st.caption("""
+    PharmaNexus AI is a synthetic-data hackathon prototype.
+    Live generative AI and trained conversion prediction
+    are not enabled. No external messages are sent.
+    """)
+
+elif page == 'Overview':
+
     from core import opportunities as op
     from core.compliance import metrics as compliance_metrics
     from core.assignment import snapshot
