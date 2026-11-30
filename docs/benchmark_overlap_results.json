@@ -1,0 +1,32 @@
+{
+  "leads": 100,
+  "representatives": 40,
+  "available_slots": 120,
+  "simulated_relationships": 25,
+  "results": {
+    "round_robin": {
+      "assigned": 100,
+      "unassigned": 0,
+      "total_compatibility": 9150.0,
+      "weighted_objective": 14775.6,
+      "constraint_violations": 0,
+      "high_priority_assigned": 19
+    },
+    "greedy": {
+      "assigned": 100,
+      "unassigned": 0,
+      "total_compatibility": 9400.0,
+      "weighted_objective": 15172.7,
+      "constraint_violations": 0,
+      "high_priority_assigned": 19
+    },
+    "optimal": {
+      "assigned": 100,
+      "unassigned": 0,
+      "total_compatibility": 9470.0,
+      "weighted_objective": 15278.55,
+      "constraint_violations": 0,
+      "high_priority_assigned": 19
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "original_dataset": {
+    "round_robin": {
+      "assigned": 43,
+      "unassigned": 57,
+      "total_compatibility": 3765.0,
+      "weighted_objective": 6184.225
+    },
+    "greedy": {
+      "assigned": 43,
+      "unassigned": 57,
+      "total_compatibility": 3765.0,
+      "weighted_objective": 6184.225
+    },
+    "optimal": {
+      "assigned": 43,
+      "unassigned": 57,
+      "total_compatibility": 3765.0,
+      "weighted_objective": 6184.225
+    }
+  },
+  "controlled_overlap": {
+    "round_robin": {
+      "assigned": 2,
+      "unassigned": 0,
+      "total_compatibility": 180.0,
+      "weighted_objective": 333.5
+    },
+    "greedy": {
+      "assigned": 2,
+      "unassigned": 0,
+      "total_compatibility": 180.0,
+      "weighted_objective": 333.5
+    },
+    "optimal": {
+      "assigned": 2,
+      "unassigned": 0,
+      "total_compatibility": 185.0,
+      "weighted_objective": 342.5
+    }
+  }
+}

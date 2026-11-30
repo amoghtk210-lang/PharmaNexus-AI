@@ -1,0 +1,92 @@
+[
+  {
+    "leads": 100,
+    "representatives": 10,
+    "results": {
+      "round_robin": {
+        "assigned": 43,
+        "unassigned": 57,
+        "total_compatibility": 3693.3333,
+        "weighted_objective": 6063.7417,
+        "violations": 0,
+        "seconds": 0.0018
+      },
+      "greedy": {
+        "assigned": 43,
+        "unassigned": 57,
+        "total_compatibility": 3693.3333,
+        "weighted_objective": 6063.7417,
+        "violations": 0,
+        "seconds": 0.0013
+      },
+      "optimal": {
+        "assigned": 43,
+        "unassigned": 57,
+        "total_compatibility": 3693.3333,
+        "weighted_objective": 6063.7417,
+        "violations": 0,
+        "seconds": 0.0026
+      }
+    }
+  },
+  {
+    "leads": 500,
+    "representatives": 50,
+    "results": {
+      "round_robin": {
+        "assigned": 215,
+        "unassigned": 285,
+        "total_compatibility": 18470.0,
+        "weighted_objective": 30333.95,
+        "violations": 0,
+        "seconds": 0.0281
+      },
+      "greedy": {
+        "assigned": 215,
+        "unassigned": 285,
+        "total_compatibility": 18766.6667,
+        "weighted_objective": 30829.625,
+        "violations": 0,
+        "seconds": 0.0254
+      },
+      "optimal": {
+        "assigned": 215,
+        "unassigned": 285,
+        "total_compatibility": 18766.6667,
+        "weighted_objective": 30829.625,
+        "violations": 0,
+        "seconds": 0.0558
+      }
+    }
+  },
+  {
+    "leads": 1000,
+    "representatives": 100,
+    "results": {
+      "round_robin": {
+        "assigned": 430,
+        "unassigned": 570,
+        "total_compatibility": 36933.3333,
+        "weighted_objective": 60660.1417,
+        "violations": 0,
+        "seconds": 0.0839
+      },
+      "greedy": {
+        "assigned": 430,
+        "unassigned": 570,
+        "total_compatibility": 37533.3333,
+        "weighted_objective": 61664.2333,
+        "violations": 0,
+        "seconds": 0.0818
+      },
+      "optimal": {
+        "assigned": 430,
+        "unassigned": 570,
+        "total_compatibility": 37533.3333,
+        "weighted_objective": 61664.2333,
+        "violations": 0,
+        "seconds": 0.1757
+      }
+    }
+  }
+]

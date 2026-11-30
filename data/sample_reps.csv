@@ -1,0 +1,11 @@
+name,territory,specialty,segment,capacity,available,authorized
+Demo Rep 01,Bengaluru,Oncology,Hospital,12,1,1
+Demo Rep 02,Mysuru,Diagnostics,Laboratory,12,1,1
+Demo Rep 03,Shivamogga,Cardiology,Distributor,12,1,1
+Demo Rep 04,Mangaluru,Vaccines,Clinic,12,1,1
+Demo Rep 05,Hubballi,Oncology,Research institution,12,1,1
+Demo Rep 06,Bengaluru,Diagnostics,Hospital,12,1,1
+Demo Rep 07,Mysuru,Cardiology,Laboratory,12,1,1
+Demo Rep 08,Shivamogga,Vaccines,Distributor,12,1,1
+Demo Rep 09,Mangaluru,Oncology,Clinic,12,1,1
+Demo Rep 10,Hubballi,Diagnostics,Research institution,12,0,1

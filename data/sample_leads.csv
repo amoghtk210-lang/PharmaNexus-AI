@@ -1,0 +1,101 @@
+organization,organization_type,contact_name,email,city,territory,product_interest,source,inquiry_text,intent,product_fit,engagement,business_potential,score,priority,consent_status
+Demo Hospital 001,Hospital,Demo contact 001,lead001@example.invalid,Bengaluru,Bengaluru,Oncology,Website,Fictional inquiry about Oncology.,30,20,60,50,37.5,Low,verified
+Demo Hospital 002,Hospital,Demo contact 002,lead002@example.invalid,Mysuru,Mysuru,Oncology,Conference,Fictional inquiry about Oncology.,30,100,30,80,57.5,Medium,verified
+Demo Hospital 003,Hospital,Demo contact 003,lead003@example.invalid,Shivamogga,Shivamogga,Oncology,Conference,Fictional inquiry about Oncology.,30,50,50,100,53.0,Medium,denied
+Demo Hospital 004,Hospital,Demo contact 004,lead004@example.invalid,Mangaluru,Mangaluru,Diagnostics,Field sales,Fictional inquiry about Diagnostics.,50,100,80,50,68.5,Medium,denied
+Demo Hospital 005,Hospital,Demo contact 005,lead005@example.invalid,Hubballi,Hubballi,Diagnostics,Webinar,Fictional inquiry about Diagnostics.,60,20,40,80,50.0,Medium,unknown
+Demo Laboratory 006,Laboratory,Demo contact 006,lead006@example.invalid,Bengaluru,Bengaluru,Diagnostics,Conference,Fictional inquiry about Diagnostics.,40,50,70,30,46.5,Medium,unknown
+Demo Laboratory 007,Laboratory,Demo contact 007,lead007@example.invalid,Mysuru,Mysuru,Cardiology,Conference,Fictional inquiry about Cardiology.,30,70,70,60,54.0,Medium,denied
+Demo Laboratory 008,Laboratory,Demo contact 008,lead008@example.invalid,Shivamogga,Shivamogga,Cardiology,Conference,Fictional inquiry about Cardiology.,90,100,30,80,78.5,High,denied
+Demo Laboratory 009,Laboratory,Demo contact 009,lead009@example.invalid,Mangaluru,Mangaluru,Cardiology,Conference,Fictional inquiry about Cardiology.,60,70,50,30,54.5,Medium,denied
+Demo Laboratory 010,Laboratory,Demo contact 010,lead010@example.invalid,Hubballi,Hubballi,Vaccines,Conference,Fictional inquiry about Vaccines.,50,60,30,50,48.5,Medium,unknown
+Demo Distributor 011,Distributor,Demo contact 011,lead011@example.invalid,Bengaluru,Bengaluru,Vaccines,Webinar,Fictional inquiry about Vaccines.,60,90,70,40,65.5,Medium,unknown
+Demo Distributor 012,Distributor,Demo contact 012,lead012@example.invalid,Mysuru,Mysuru,Vaccines,Website,Fictional inquiry about Vaccines.,50,60,30,40,46.5,Medium,verified
+Demo Distributor 013,Distributor,Demo contact 013,lead013@example.invalid,Shivamogga,Shivamogga,Oncology,Website,Fictional inquiry about Oncology.,90,80,60,100,83.5,High,denied
+Demo Distributor 014,Distributor,Demo contact 014,lead014@example.invalid,Mangaluru,Mangaluru,Oncology,Webinar,Fictional inquiry about Oncology.,70,20,50,20,43.5,Low,unknown
+Demo Distributor 015,Distributor,Demo contact 015,lead015@example.invalid,Hubballi,Hubballi,Oncology,Website,Fictional inquiry about Oncology.,60,30,50,70,52.5,Medium,denied
+Demo Clinic 016,Clinic,Demo contact 016,lead016@example.invalid,Bengaluru,Bengaluru,Diagnostics,Webinar,Fictional inquiry about Diagnostics.,90,80,90,40,77.5,High,verified
+Demo Clinic 017,Clinic,Demo contact 017,lead017@example.invalid,Mysuru,Mysuru,Diagnostics,Field sales,Fictional inquiry about Diagnostics.,50,100,100,60,74.5,Medium,denied
+Demo Clinic 018,Clinic,Demo contact 018,lead018@example.invalid,Shivamogga,Shivamogga,Diagnostics,Field sales,Fictional inquiry about Diagnostics.,80,70,50,40,63.5,Medium,verified
+Demo Clinic 019,Clinic,Demo contact 019,lead019@example.invalid,Mangaluru,Mangaluru,Cardiology,Field sales,Fictional inquiry about Cardiology.,20,30,40,40,30.5,Low,denied
+Demo Clinic 020,Clinic,Demo contact 020,lead020@example.invalid,Hubballi,Hubballi,Cardiology,Webinar,Fictional inquiry about Cardiology.,30,80,80,90,64.5,Medium,denied
+Demo Research institution 021,Research institution,Demo contact 021,lead021@example.invalid,Bengaluru,Bengaluru,Cardiology,Webinar,Fictional inquiry about Cardiology.,20,30,100,60,46.5,Medium,verified
+Demo Research institution 022,Research institution,Demo contact 022,lead022@example.invalid,Mysuru,Mysuru,Vaccines,Conference,Fictional inquiry about Vaccines.,60,80,40,90,67.0,Medium,denied
+Demo Research institution 023,Research institution,Demo contact 023,lead023@example.invalid,Shivamogga,Shivamogga,Vaccines,Conference,Fictional inquiry about Vaccines.,60,100,40,100,74.0,Medium,denied
+Demo Research institution 024,Research institution,Demo contact 024,lead024@example.invalid,Mangaluru,Mangaluru,Vaccines,Webinar,Fictional inquiry about Vaccines.,60,100,50,40,64.0,Medium,verified
+Demo Research institution 025,Research institution,Demo contact 025,lead025@example.invalid,Hubballi,Hubballi,Oncology,Field sales,Fictional inquiry about Oncology.,100,100,20,70,78.0,High,verified
+Demo Hospital 026,Hospital,Demo contact 026,lead026@example.invalid,Bengaluru,Bengaluru,Oncology,Conference,Fictional inquiry about Oncology.,30,70,60,50,50.0,Medium,verified
+Demo Hospital 027,Hospital,Demo contact 027,lead027@example.invalid,Mysuru,Mysuru,Oncology,Website,Fictional inquiry about Oncology.,30,30,90,30,42.0,Low,verified
+Demo Hospital 028,Hospital,Demo contact 028,lead028@example.invalid,Shivamogga,Shivamogga,Diagnostics,Field sales,Fictional inquiry about Diagnostics.,90,100,40,60,76.5,High,verified
+Demo Hospital 029,Hospital,Demo contact 029,lead029@example.invalid,Mangaluru,Mangaluru,Diagnostics,Webinar,Fictional inquiry about Diagnostics.,100,50,60,80,75.5,High,unknown
+Demo Hospital 030,Hospital,Demo contact 030,lead030@example.invalid,Hubballi,Hubballi,Diagnostics,Website,Fictional inquiry about Diagnostics.,100,90,30,50,73.5,Medium,verified
+Demo Laboratory 031,Laboratory,Demo contact 031,lead031@example.invalid,Bengaluru,Bengaluru,Cardiology,Website,Fictional inquiry about Cardiology.,70,20,100,50,59.5,Medium,verified
+Demo Laboratory 032,Laboratory,Demo contact 032,lead032@example.invalid,Mysuru,Mysuru,Cardiology,Conference,Fictional inquiry about Cardiology.,30,20,50,30,31.5,Low,unknown
+Demo Laboratory 033,Laboratory,Demo contact 033,lead033@example.invalid,Shivamogga,Shivamogga,Cardiology,Field sales,Fictional inquiry about Cardiology.,30,100,50,60,57.5,Medium,verified
+Demo Laboratory 034,Laboratory,Demo contact 034,lead034@example.invalid,Mangaluru,Mangaluru,Vaccines,Field sales,Fictional inquiry about Vaccines.,100,40,90,50,73.0,Medium,unknown
+Demo Laboratory 035,Laboratory,Demo contact 035,lead035@example.invalid,Hubballi,Hubballi,Vaccines,Webinar,Fictional inquiry about Vaccines.,50,30,30,80,47.0,Medium,unknown
+Demo Distributor 036,Distributor,Demo contact 036,lead036@example.invalid,Bengaluru,Bengaluru,Vaccines,Conference,Fictional inquiry about Vaccines.,80,90,20,30,60.5,Medium,unknown
+Demo Distributor 037,Distributor,Demo contact 037,lead037@example.invalid,Mysuru,Mysuru,Oncology,Website,Fictional inquiry about Oncology.,70,30,50,50,52.0,Medium,denied
+Demo Distributor 038,Distributor,Demo contact 038,lead038@example.invalid,Shivamogga,Shivamogga,Oncology,Webinar,Fictional inquiry about Oncology.,90,40,80,40,65.5,Medium,unknown
+Demo Distributor 039,Distributor,Demo contact 039,lead039@example.invalid,Mangaluru,Mangaluru,Oncology,Conference,Fictional inquiry about Oncology.,50,30,90,100,63.0,Medium,verified
+Demo Distributor 040,Distributor,Demo contact 040,lead040@example.invalid,Hubballi,Hubballi,Diagnostics,Website,Fictional inquiry about Diagnostics.,100,20,30,50,56.0,Medium,unknown
+Demo Clinic 041,Clinic,Demo contact 041,lead041@example.invalid,Bengaluru,Bengaluru,Diagnostics,Conference,Fictional inquiry about Diagnostics.,90,90,50,80,80.0,High,verified
+Demo Clinic 042,Clinic,Demo contact 042,lead042@example.invalid,Mysuru,Mysuru,Diagnostics,Field sales,Fictional inquiry about Diagnostics.,80,20,80,60,61.0,Medium,unknown
+Demo Clinic 043,Clinic,Demo contact 043,lead043@example.invalid,Shivamogga,Shivamogga,Cardiology,Website,Fictional inquiry about Cardiology.,80,100,90,40,79.0,High,unknown
+Demo Clinic 044,Clinic,Demo contact 044,lead044@example.invalid,Mangaluru,Mangaluru,Cardiology,Webinar,Fictional inquiry about Cardiology.,50,20,100,20,46.5,Medium,verified
+Demo Clinic 045,Clinic,Demo contact 045,lead045@example.invalid,Hubballi,Hubballi,Cardiology,Website,Fictional inquiry about Cardiology.,20,90,100,100,69.5,Medium,verified
+Demo Research institution 046,Research institution,Demo contact 046,lead046@example.invalid,Bengaluru,Bengaluru,Vaccines,Conference,Fictional inquiry about Vaccines.,100,30,40,30,56.5,Medium,denied
+Demo Research institution 047,Research institution,Demo contact 047,lead047@example.invalid,Mysuru,Mysuru,Vaccines,Conference,Fictional inquiry about Vaccines.,50,80,30,50,53.5,Medium,denied
+Demo Research institution 048,Research institution,Demo contact 048,lead048@example.invalid,Shivamogga,Shivamogga,Vaccines,Webinar,Fictional inquiry about Vaccines.,30,80,100,70,64.5,Medium,verified
+Demo Research institution 049,Research institution,Demo contact 049,lead049@example.invalid,Mangaluru,Mangaluru,Oncology,Website,Fictional inquiry about Oncology.,70,50,60,80,65.0,Medium,denied
+Demo Research institution 050,Research institution,Demo contact 050,lead050@example.invalid,Hubballi,Hubballi,Oncology,Conference,Fictional inquiry about Oncology.,60,90,70,30,63.5,Medium,unknown
+Demo Hospital 051,Hospital,Demo contact 051,lead051@example.invalid,Bengaluru,Bengaluru,Oncology,Webinar,Fictional inquiry about Oncology.,30,30,100,50,48.0,Medium,verified
+Demo Hospital 052,Hospital,Demo contact 052,lead052@example.invalid,Mysuru,Mysuru,Diagnostics,Webinar,Fictional inquiry about Diagnostics.,70,30,50,70,56.0,Medium,verified
+Demo Hospital 053,Hospital,Demo contact 053,lead053@example.invalid,Shivamogga,Shivamogga,Diagnostics,Conference,Fictional inquiry about Diagnostics.,90,100,60,100,88.5,High,denied
+Demo Hospital 054,Hospital,Demo contact 054,lead054@example.invalid,Mangaluru,Mangaluru,Diagnostics,Webinar,Fictional inquiry about Diagnostics.,100,60,30,40,64.0,Medium,verified
+Demo Hospital 055,Hospital,Demo contact 055,lead055@example.invalid,Hubballi,Hubballi,Cardiology,Webinar,Fictional inquiry about Cardiology.,30,100,40,60,55.5,Medium,denied
+Demo Laboratory 056,Laboratory,Demo contact 056,lead056@example.invalid,Bengaluru,Bengaluru,Cardiology,Field sales,Fictional inquiry about Cardiology.,50,70,50,60,57.0,Medium,unknown
+Demo Laboratory 057,Laboratory,Demo contact 057,lead057@example.invalid,Mysuru,Mysuru,Cardiology,Conference,Fictional inquiry about Cardiology.,20,30,80,60,42.5,Low,verified
+Demo Laboratory 058,Laboratory,Demo contact 058,lead058@example.invalid,Shivamogga,Shivamogga,Vaccines,Field sales,Fictional inquiry about Vaccines.,70,40,60,40,54.5,Medium,denied
+Demo Laboratory 059,Laboratory,Demo contact 059,lead059@example.invalid,Mangaluru,Mangaluru,Vaccines,Conference,Fictional inquiry about Vaccines.,80,100,20,30,63.0,Medium,denied
+Demo Laboratory 060,Laboratory,Demo contact 060,lead060@example.invalid,Hubballi,Hubballi,Vaccines,Website,Fictional inquiry about Vaccines.,40,100,20,70,57.0,Medium,unknown
+Demo Distributor 061,Distributor,Demo contact 061,lead061@example.invalid,Bengaluru,Bengaluru,Oncology,Conference,Fictional inquiry about Oncology.,40,20,60,70,45.0,Medium,unknown
+Demo Distributor 062,Distributor,Demo contact 062,lead062@example.invalid,Mysuru,Mysuru,Oncology,Field sales,Fictional inquiry about Oncology.,50,50,30,70,50.0,Medium,denied
+Demo Distributor 063,Distributor,Demo contact 063,lead063@example.invalid,Shivamogga,Shivamogga,Oncology,Field sales,Fictional inquiry about Oncology.,40,50,40,40,42.5,Low,verified
+Demo Distributor 064,Distributor,Demo contact 064,lead064@example.invalid,Mangaluru,Mangaluru,Diagnostics,Webinar,Fictional inquiry about Diagnostics.,40,70,80,50,57.5,Medium,verified
+Demo Distributor 065,Distributor,Demo contact 065,lead065@example.invalid,Hubballi,Hubballi,Diagnostics,Website,Fictional inquiry about Diagnostics.,30,80,20,90,52.5,Medium,verified
+Demo Clinic 066,Clinic,Demo contact 066,lead066@example.invalid,Bengaluru,Bengaluru,Diagnostics,Website,Fictional inquiry about Diagnostics.,90,70,60,50,71.0,Medium,verified
+Demo Clinic 067,Clinic,Demo contact 067,lead067@example.invalid,Mysuru,Mysuru,Cardiology,Conference,Fictional inquiry about Cardiology.,50,80,70,60,63.5,Medium,unknown
+Demo Clinic 068,Clinic,Demo contact 068,lead068@example.invalid,Shivamogga,Shivamogga,Cardiology,Webinar,Fictional inquiry about Cardiology.,70,100,80,100,85.5,High,verified
+Demo Clinic 069,Clinic,Demo contact 069,lead069@example.invalid,Mangaluru,Mangaluru,Cardiology,Conference,Fictional inquiry about Cardiology.,30,60,40,60,45.5,Medium,verified
+Demo Clinic 070,Clinic,Demo contact 070,lead070@example.invalid,Hubballi,Hubballi,Vaccines,Conference,Fictional inquiry about Vaccines.,80,70,70,80,75.5,High,unknown
+Demo Research institution 071,Research institution,Demo contact 071,lead071@example.invalid,Bengaluru,Bengaluru,Vaccines,Conference,Fictional inquiry about Vaccines.,50,60,20,80,52.5,Medium,denied
+Demo Research institution 072,Research institution,Demo contact 072,lead072@example.invalid,Mysuru,Mysuru,Vaccines,Conference,Fictional inquiry about Vaccines.,100,50,70,80,77.5,High,denied
+Demo Research institution 073,Research institution,Demo contact 073,lead073@example.invalid,Shivamogga,Shivamogga,Oncology,Webinar,Fictional inquiry about Oncology.,70,70,30,60,60.0,Medium,denied
+Demo Research institution 074,Research institution,Demo contact 074,lead074@example.invalid,Mangaluru,Mangaluru,Oncology,Website,Fictional inquiry about Oncology.,80,70,80,60,73.5,Medium,verified
+Demo Research institution 075,Research institution,Demo contact 075,lead075@example.invalid,Hubballi,Hubballi,Oncology,Field sales,Fictional inquiry about Oncology.,80,80,40,60,68.0,Medium,denied
+Demo Hospital 076,Hospital,Demo contact 076,lead076@example.invalid,Bengaluru,Bengaluru,Diagnostics,Field sales,Fictional inquiry about Diagnostics.,20,60,60,50,44.0,Low,denied
+Demo Hospital 077,Hospital,Demo contact 077,lead077@example.invalid,Mysuru,Mysuru,Diagnostics,Website,Fictional inquiry about Diagnostics.,70,90,90,90,83.0,High,denied
+Demo Hospital 078,Hospital,Demo contact 078,lead078@example.invalid,Shivamogga,Shivamogga,Diagnostics,Webinar,Fictional inquiry about Diagnostics.,90,40,30,60,59.5,Medium,verified
+Demo Hospital 079,Hospital,Demo contact 079,lead079@example.invalid,Mangaluru,Mangaluru,Cardiology,Website,Fictional inquiry about Cardiology.,50,60,50,50,52.5,Medium,verified
+Demo Hospital 080,Hospital,Demo contact 080,lead080@example.invalid,Hubballi,Hubballi,Cardiology,Field sales,Fictional inquiry about Cardiology.,20,50,90,30,43.5,Low,unknown
+Demo Laboratory 081,Laboratory,Demo contact 081,lead081@example.invalid,Bengaluru,Bengaluru,Cardiology,Website,Fictional inquiry about Cardiology.,50,80,90,80,71.5,Medium,verified
+Demo Laboratory 082,Laboratory,Demo contact 082,lead082@example.invalid,Mysuru,Mysuru,Vaccines,Website,Fictional inquiry about Vaccines.,20,30,80,50,40.5,Low,denied
+Demo Laboratory 083,Laboratory,Demo contact 083,lead083@example.invalid,Shivamogga,Shivamogga,Vaccines,Website,Fictional inquiry about Vaccines.,100,90,20,100,81.5,High,verified
+Demo Laboratory 084,Laboratory,Demo contact 084,lead084@example.invalid,Mangaluru,Mangaluru,Vaccines,Webinar,Fictional inquiry about Vaccines.,90,40,90,100,79.5,High,unknown
+Demo Laboratory 085,Laboratory,Demo contact 085,lead085@example.invalid,Hubballi,Hubballi,Oncology,Website,Fictional inquiry about Oncology.,100,80,100,90,93.0,High,denied
+Demo Distributor 086,Distributor,Demo contact 086,lead086@example.invalid,Bengaluru,Bengaluru,Oncology,Webinar,Fictional inquiry about Oncology.,90,90,60,50,76.0,High,denied
+Demo Distributor 087,Distributor,Demo contact 087,lead087@example.invalid,Mysuru,Mysuru,Oncology,Conference,Fictional inquiry about Oncology.,90,50,60,90,74.0,Medium,denied
+Demo Distributor 088,Distributor,Demo contact 088,lead088@example.invalid,Shivamogga,Shivamogga,Diagnostics,Webinar,Fictional inquiry about Diagnostics.,60,50,60,70,59.5,Medium,denied
+Demo Distributor 089,Distributor,Demo contact 089,lead089@example.invalid,Mangaluru,Mangaluru,Diagnostics,Field sales,Fictional inquiry about Diagnostics.,30,40,40,50,38.5,Low,denied
+Demo Distributor 090,Distributor,Demo contact 090,lead090@example.invalid,Hubballi,Hubballi,Diagnostics,Field sales,Fictional inquiry about Diagnostics.,40,50,30,80,48.5,Medium,unknown
+Demo Clinic 091,Clinic,Demo contact 091,lead091@example.invalid,Bengaluru,Bengaluru,Cardiology,Website,Fictional inquiry about Cardiology.,100,90,80,20,77.5,High,unknown
+Demo Clinic 092,Clinic,Demo contact 092,lead092@example.invalid,Mysuru,Mysuru,Cardiology,Conference,Fictional inquiry about Cardiology.,80,20,80,90,67.0,Medium,unknown
+Demo Clinic 093,Clinic,Demo contact 093,lead093@example.invalid,Shivamogga,Shivamogga,Cardiology,Website,Fictional inquiry about Cardiology.,60,80,80,100,77.0,High,unknown
+Demo Clinic 094,Clinic,Demo contact 094,lead094@example.invalid,Mangaluru,Mangaluru,Vaccines,Conference,Fictional inquiry about Vaccines.,50,60,80,90,66.5,Medium,unknown
+Demo Clinic 095,Clinic,Demo contact 095,lead095@example.invalid,Hubballi,Hubballi,Vaccines,Website,Fictional inquiry about Vaccines.,70,80,40,90,70.5,Medium,denied
+Demo Research institution 096,Research institution,Demo contact 096,lead096@example.invalid,Bengaluru,Bengaluru,Vaccines,Conference,Fictional inquiry about Vaccines.,100,20,80,20,60.0,Medium,denied
+Demo Research institution 097,Research institution,Demo contact 097,lead097@example.invalid,Mysuru,Mysuru,Oncology,Conference,Fictional inquiry about Oncology.,80,40,90,40,64.0,Medium,unknown
+Demo Research institution 098,Research institution,Demo contact 098,lead098@example.invalid,Shivamogga,Shivamogga,Oncology,Webinar,Fictional inquiry about Oncology.,80,70,50,90,73.5,Medium,unknown
+Demo Research institution 099,Research institution,Demo contact 099,lead099@example.invalid,Mangaluru,Mangaluru,Oncology,Conference,Fictional inquiry about Oncology.,80,60,80,60,71.0,Medium,unknown
+Demo Research institution 100,Research institution,Demo contact 100,lead100@example.invalid,Hubballi,Hubballi,Diagnostics,Website,Fictional inquiry about Diagnostics.,20,100,20,70,50.0,Medium,denied

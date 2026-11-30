@@ -1,0 +1,16 @@
+# Live demo walkthrough (fictional data only)
+
+Run `python -m docs.demo_setup --run` once on a clean showcase path. Keep the terminal open. There are 101 leads and 12 reps; only the showcase lead is initially Qualified. Use its name **Demo Showcase Hospital** throughout. The remaining original records have precomputed demo scores but New status until batch qualification. Do not run batch qualification if you want the smallest possible live demo.
+
+1. Overview: show counts and explain synthetic dataset. Lead Intelligence → Qualification: show showcase factors 90, 100, 80, 85 and score 89.5. Explain weights and missing-data handling.
+2. Smart Assignment → Optimize / reassign: select New qualified leads; generate, inspect, confirm and approve. Exactly one showcase assignment on untouched demo. Note which representative was assigned (ties may vary by SciPy version). Show five-factor breakdown.
+3. Opportunities → Manage opportunity: select showcase, create with estimated value 500000 and a past date (e.g. 2020-01-01). Show overdue alert, not predictive AI.
+4. AI Copilot: generate offline summary, show unknown consent and next action. Compliance Center → Consent records: record verified simulated permission, fictional reviewer and evidence. Check outreach using actual assigned rep, email, DEMO-ONC-01; record and approve in Human review. Note the approval audit ID, not request ID. AI Copilot → Reviewed email draft: select that ID and generate; no message sent.
+5. Smart Assignment → Representatives: mark the actual assigned showcase rep unavailable. AI Copilot should block the old draft. Overview shows reassignment needed. Generate reassign preview and approve. Show ended/active history. Only the other showcase rep is eligible.
+6. Compliance Center: submit a fresh meeting request for the replacement, using DEMO-ONC-01. Approve. Opportunities: record simulated meeting using new approval ID. Score rises from 89.5 to 91.5. Stage becomes Engaged.
+7. Update stage to Proposal, then Converted with a fictional reason. Show workload decreases to zero for replacement. Lead and opportunity stages match; deadline cleared. Overview estimated open pipeline decreases. Explain that estimated converted value is not realized revenue.
+8. In a separate terminal run `python -m docs.benchmark` and `python -m docs.benchmark_overlap` (no live data writes). Original dataset: 43/100 assigned, all three tie. Overlap scenario: all 100 assigned, improved weighted objective vs both baselines; no constraint violations. Different rep pool means coverage is not an algorithm-only improvement.
+
+## Four-member 12-hour plan (remaining integration target: 60–90 minutes)
+
+Member 1: all eight screens, genuine screenshots/video and local AppTest. Member 2: qualification, optimization, both benchmark scripts, explain objective and limitations. Member 3: DB backup, integration tests, consent/reassignment/closure checks. Member 4: GitHub README, optional LLM live verification if feasible, demo recording and pitch. Integrate in parallel, then rehearse together. If model or browser fails, disclose and demonstrate verified backend/CLI rather than inventing evidence. Keep original dataset untouched and use a separate fresh showcase DB for rehearsal.

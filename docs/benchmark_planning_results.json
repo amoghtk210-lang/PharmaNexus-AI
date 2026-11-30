@@ -1,0 +1,18 @@
+{
+  "baseline": {
+    "assigned": 43,
+    "unassigned": 57,
+    "total_compatibility": 3765.0,
+    "weighted_objective": 6184.225
+  },
+  "simulated": {
+    "assigned": 100,
+    "unassigned": 0,
+    "total_compatibility": 8750.0,
+    "weighted_objective": 14104.85
+  },
+  "new_specialists": 11,
+  "added_slots": 57,
+  "initial_gap": 57,
+  "remaining_gap": 0
+}
