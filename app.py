@@ -215,6 +215,84 @@ else:
 st.warning('Demonstration only. No authenticated roles or real customer data.')
 
 if page == 'Home':
+
+    st.html("""
+    <style>
+    .pn-reveal {
+        transition: opacity 0.7s ease,
+                    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pn-reveal.pn-waiting {
+        opacity: 0;
+        transform: translateY(35px) scale(0.94);
+    }
+
+    .pn-premium-tile {
+        position: relative;
+        overflow: hidden;
+        padding: 26px;
+        border-radius: 22px;
+        background: linear-gradient(145deg, #FFF8EC, #E8DAC3);
+        border: 1px solid rgba(139, 92, 246, 0.25);
+        color: #173B30;
+        min-height: 200px;
+        transition: transform 0.3s ease,
+                    box-shadow 0.3s ease;
+    }
+
+    .pn-premium-tile:hover {
+        box-shadow: 0 12px 40px rgba(168, 85, 247, 0.45);
+        border-color: #A855F7;
+    }
+
+    .pn-premium-tile h3 {
+        color: #173B30 !important;
+        font-size: 22px;
+        margin: 12px 0;
+    }
+
+    .pn-premium-tile p {
+        color: #365447 !important;
+        line-height: 1.6;
+        font-size: 15px;
+    }
+
+    .pn-premium-icon {
+        display: inline-block;
+        font-size: 36px;
+        transition: transform 0.4s ease;
+    }
+
+    .pn-premium-tile:hover .pn-premium-icon {
+        transform: translateY(-5px) scale(1.15);
+    }
+
+    .pn-premium-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        margin: 25px 0;
+    }
+
+    @media (max-width: 700px) {
+        .pn-premium-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .pn-reveal,
+        .pn-premium-tile,
+        .pn-premium-icon {
+            transition: none !important;
+            transform: none !important;
+            opacity: 1 !important;
+        }
+    }
+    </style>
+    """)
+
     st.title("Welcome to PharmaNexus AI")
     st.subheader("Smarter leads. Stronger connections.")
 
@@ -278,22 +356,219 @@ if page == 'Home':
          "Offline lead summaries, meeting preparation and rule-based next-action recommendations.")
     ]
 
-    for i in range(0, len(features), 2):
-        cols = st.columns(2)
+    
+    from html import escape
 
-        for col, feature in zip(cols, features[i:i+2]):
-            with col:
-                with st.container(border=True):
-                    st.subheader(feature[0])
-                    st.write(feature[1])
+    tiles_html = '<div class="pn-premium-grid">'
+
+    for i, (title, description) in enumerate(features):
+        icon, name = title.split(" ", 1)
+
+        tiles_html += f"""
+        <div class="pn-reveal"
+             style="transition-delay: {(i % 2) * 120}ms;">
+            <div class="pn-premium-tile">
+                <div class="pn-premium-icon">
+                    {escape(icon)}
+                </div>
+                <h3>{escape(name)}</h3>
+                <p>{escape(description)}</p>
+            </div>
+        </div>
+        """
+
+    tiles_html += '</div>'
+
+    st.html(tiles_html)
+
+    st.html("""
+    <script>
+    (() => {
+        const cards = document.querySelectorAll(
+            '.pn-premium-grid .pn-reveal'
+        );
+
+        const reducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches;
+
+        if (reducedMotion) return;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.remove(
+                            'pn-waiting'
+                        );
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.12 }
+        );
+
+        cards.forEach(card => {
+            if (card.dataset.pnReady) return;
+
+            card.dataset.pnReady = 'true';
+            card.classList.add('pn-waiting');
+            observer.observe(card);
+
+            const tile = card.querySelector(
+                '.pn-premium-tile'
+            );
+
+            if (!tile) return;
+
+            tile.addEventListener('pointermove', e => {
+                if (e.pointerType !== 'mouse') return;
+
+                const rect = tile.getBoundingClientRect();
+
+                const x = (e.clientX - rect.left)
+                          / rect.width - 0.5;
+
+                const y = (e.clientY - rect.top)
+                          / rect.height - 0.5;
+
+                tile.style.transform =
+                    `perspective(900px)
+                     rotateX(${-y * 12}deg)
+                     rotateY(${x * 12}deg)
+                     scale(1.025)`;
+            });
+
+            tile.addEventListener('pointerleave', () => {
+                tile.style.transform = '';
+            });
+        });
+    })();
+    </script>
+    """, unsafe_allow_javascript=True)
+
 
     st.divider()
     st.header("How It Works")
 
-    st.info("""
-    Lead Capture → Enrichment → Qualification →
-    Smart Assignment → Compliance Review →
-    Opportunity Management → Analytics
+    
+    st.html("""
+    <style>
+    .pn-timeline {
+        max-width: 650px;
+        margin: 35px auto;
+    }
+
+    .pn-flow-node {
+        position: relative;
+        padding: 20px;
+        border-radius: 18px;
+        text-align: center;
+        background: rgba(243,231,211,0.06);
+        border: 1px solid rgba(168,85,247,0.45);
+        color: #F3E7D3;
+        font-size: 18px;
+        font-weight: 600;
+        transition: transform .3s, box-shadow .3s;
+    }
+
+    .pn-flow-node:hover {
+        transform: scale(1.035);
+        box-shadow: 0 0 35px #A855F766;
+        border-color: #A855F7;
+    }
+
+    .pn-flow-number {
+        color: #C4B5FD;
+        font-size: 12px;
+        letter-spacing: 3px;
+        margin-bottom: 8px;
+    }
+
+    .pn-flow-line {
+        width: 3px;
+        height: 32px;
+        margin: auto;
+        background: repeating-linear-gradient(
+            180deg,
+            #A855F7 0px,
+            #C4B5FD 10px,
+            transparent 10px,
+            transparent 20px
+        );
+        animation: pnFlowMove 1s linear infinite;
+    }
+
+    @keyframes pnFlowMove {
+        from {background-position: 0 0;}
+        to {background-position: 0 40px;}
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .pn-flow-line {
+            animation: none;
+        }
+
+        .pn-flow-node {
+            transition: none;
+        }
+
+        .pn-flow-node:hover {
+            transform: none;
+        }
+    }
+    </style>
+
+    <div class="pn-timeline">
+
+        <div class="pn-flow-node">
+            <div class="pn-flow-number">01</div>
+            📥 Lead Capture
+        </div>
+
+        <div class="pn-flow-line"></div>
+
+        <div class="pn-flow-node">
+            <div class="pn-flow-number">02</div>
+            🔍 Lead Enrichment
+        </div>
+
+        <div class="pn-flow-line"></div>
+
+        <div class="pn-flow-node">
+            <div class="pn-flow-number">03</div>
+            🧠 Qualification
+        </div>
+
+        <div class="pn-flow-line"></div>
+
+        <div class="pn-flow-node">
+            <div class="pn-flow-number">04</div>
+            🎯 Smart Assignment
+        </div>
+
+        <div class="pn-flow-line"></div>
+
+        <div class="pn-flow-node">
+            <div class="pn-flow-number">05</div>
+            🛡️ Compliance Review
+        </div>
+
+        <div class="pn-flow-line"></div>
+
+        <div class="pn-flow-node">
+            <div class="pn-flow-number">06</div>
+            📈 Opportunity Management
+        </div>
+
+        <div class="pn-flow-line"></div>
+
+        <div class="pn-flow-node">
+            <div class="pn-flow-number">07</div>
+            📊 Analytics
+        </div>
+
+    </div>
     """)
 
     st.header("PharmaNexus at a Glance")
@@ -316,6 +591,82 @@ if page == 'Home':
     Live generative AI and trained conversion prediction
     are not enabled. No external messages are sent.
     """)
+
+    st.html("""
+    <style>
+    #pn-scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0%;
+        height: 4px;
+        background: linear-gradient(
+            90deg, #7C3AED, #A855F7, #C4B5FD
+        );
+        box-shadow: 0 0 15px #A855F7;
+        z-index: 999999;
+        pointer-events: none;
+        transition: width 0.1s linear;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #pn-scroll-progress {
+            transition: none;
+        }
+    }
+    </style>
+
+    <div id="pn-scroll-progress"></div>
+
+    <script>
+    (() => {
+        const bar = document.getElementById(
+            'pn-scroll-progress'
+        );
+
+        if (!bar) return;
+
+        const main = document.querySelector(
+            '[data-testid="stMain"]'
+        ) || document.scrollingElement;
+
+        if (!main) return;
+
+        const updateProgress = () => {
+            if (!bar.isConnected) {
+                document.removeEventListener(
+                    'scroll', updateProgress, true
+                );
+                window.removeEventListener(
+                    'resize', updateProgress
+                );
+                return;
+            }
+
+            const distance =
+                main.scrollHeight - main.clientHeight;
+
+            const progress = distance > 0
+                ? (main.scrollTop / distance) * 100
+                : 0;
+
+            bar.style.width =
+                Math.max(0, Math.min(100, progress)) + '%';
+        };
+
+        document.addEventListener(
+            'scroll', updateProgress, true
+        );
+
+        window.addEventListener(
+            'resize', updateProgress
+        );
+
+        requestAnimationFrame(updateProgress);
+    })();
+    </script>
+    """, unsafe_allow_javascript=True)
+
 
 elif page == 'Overview':
 
