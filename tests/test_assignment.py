@@ -81,3 +81,118 @@ def test_synthetic_benchmark(tmp_path):
     assert not history(p)
     plan=preview(path=p); approve(plan,True,p)
     assert all(r['workload']<=r['capacity'] for r in list_representatives(p))
+
+
+
+def test_mystery_high_priority_assignment(tmp_path):
+    p = tmp_path / 'mystery.db'
+    init_db(p)
+
+    lead_ids = {}
+
+    for score in (90, 75, 60, 30):
+        lid = create_lead(dict(
+            organization=f'Mystery Lead {score}',
+            city='Mysuru',
+            territory='Mysuru',
+            product_interest='Oncology',
+            organization_type='Hospital',
+            intent=score,
+            product_fit=score,
+            engagement=score,
+            business_potential=score
+        ), p)
+
+        qualify_lead(lid, path=p)
+        lead_ids[score] = lid
+
+    rep_ids = []
+
+    for i in range(1, 5):
+        values = {
+            k: v for k, v in rep(
+                i, capacity=1
+            ).items()
+            if k not in ('id', 'workload')
+        }
+
+        rep_ids.append(create_representative(values, p))
+
+    # Verify normal mode still includes all priorities.
+    normal = preview(path=p)
+    assert len(normal['rows']) == 4
+
+    # Assign only high-priority leads.
+    plan = preview(path=p, high_priority_only=True)
+
+    assert {
+        r['lead_id'] for r in plan['rows']
+    } == {lead_ids[90], lead_ids[75]}
+
+    assert approve(plan, True, p)['assigned'] == 2
+
+    # Both assigned representatives go on leave.
+    active = [
+        r for r in history(p)
+        if r['status'] == 'active'
+    ]
+
+    unavailable = {r['rep_id'] for r in active}
+
+    assert len(unavailable) == 2
+
+    for rid in unavailable:
+        update_representative(
+            rid, {'available': 0}, p
+        )
+
+    # Rescue both affected high-priority leads.
+    rescue = preview(
+        'reassign', p, high_priority_only=True
+    )
+
+    assert len(rescue['rows']) == 2
+
+    for row in rescue['rows']:
+        assert row['rep_id'] is not None
+        assert row['rep_id'] not in unavailable
+
+    assert approve(rescue, True, p)['assigned'] == 2
+
+    # Verify assignment history and capacity.
+    records = history(p)
+
+    assert sum(
+        r['status'] == 'ended' for r in records
+    ) == 2
+
+    assert all(
+        r['workload'] <= r['capacity']
+        for r in list_representatives(p)
+    )
+
+    # Lower-priority leads remain untouched.
+    assert get_lead(
+        lead_ids[60], p
+    )['status'] == 'Qualified'
+
+    assert get_lead(
+        lead_ids[30], p
+    )['status'] == 'Qualified'
+
+
+def test_mystery_priority_filter_tampering(tmp_path):
+    p = tmp_path / 'filter.db'
+    setup(p)
+
+    plan = preview(
+        path=p, high_priority_only=True
+    )
+
+    # Changing the filter must invalidate the preview.
+    plan['high_priority_only'] = False
+
+    with pytest.raises(ValueError):
+        approve(plan, True, p)
+
+    assert not history(p)

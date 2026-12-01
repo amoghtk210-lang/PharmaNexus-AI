@@ -13,15 +13,35 @@ def render():
     plan_tab, reps_tab, history_tab, benchmark_tab, planning_tab = st.tabs(['Optimize / reassign','Representatives','History','Compare algorithms','Executive planning'])
     with plan_tab:
         mode = st.radio('Workflow',['new','reassign'],format_func=lambda x:'New qualified leads' if x=='new' else 'Representative no longer eligible')
+        
+        high_priority_only = st.checkbox(
+            "High priority only (score >= 75)",
+            value=False,
+            key="assignment_high_priority",
+            help="Restrict optimization to high-priority leads."
+        )
+
+        
         if st.button('Generate preview'):
             try:
-                st.session_state.assignment_plan = preview(mode)
-                st.session_state.pop('assignment_confirm',None)
+                st.session_state.assignment_plan = preview(
+                    mode,
+                    high_priority_only=high_priority_only
+                )
+                st.session_state.pop('assignment_confirm', None)
             except (ValueError, sqlite3.Error) as exc:
-                st.session_state.pop('assignment_plan',None)
+                st.session_state.pop('assignment_plan', None)
                 st.error(str(exc))
+
         plan = st.session_state.get('assignment_plan')
-        if plan and plan['mode']==mode:
+
+        if (
+            plan
+            and plan['mode'] == mode
+            and plan.get('high_priority_only', False)
+            == high_priority_only
+        ):
+
             summary=metrics(plan['rows'])
             for col,(label,value) in zip(st.columns(4),summary.items()): col.metric(label.replace('_',' ').title(),value)
             st.caption('Match reason JSON lists the points contributed by each factor: product, territory, workload, segment and relationship.')

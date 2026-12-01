@@ -82,7 +82,7 @@ def allocate(leads, reps, relationships=(), method='optimal'):
             result.append(dict(lead_id=l['id'], organization=l['organization'], rep_id=None, representative=None, match_score=None, utility=0, reason=reason, previous_assignment=l.get('previous_assignment')))
     return result
 
-def snapshot(conn, mode):
+def snapshot(conn, mode, high_priority_only=False):
     if mode not in ('new','reassign'): raise ValueError('Unknown mode')
     reps = [dict(r) for r in conn.execute("SELECT r.*, (SELECT count(*) FROM assignments a WHERE a.rep_id=r.id AND a.status='active') workload FROM representatives r ORDER BY id")]
     if mode=='new':
@@ -93,15 +93,40 @@ def snapshot(conn, mode):
     if mode == 'reassign':
         by_id = {r['id']:r for r in reps}
         leads = [l for l in leads if not owner_suitable(l, by_id[l['previous_rep']])]
+   
+    if high_priority_only:
+        leads = [
+            lead for lead in leads
+            if lead['score'] is not None
+            and lead['score'] >= 75
+        ]
+
+
     relationships = sorted({(norm(r[0]),norm(r[1]),r[2]) for r in conn.execute('SELECT l.organization,l.city,a.rep_id FROM assignments a JOIN leads l ON l.id=a.lead_id')})
-    token = hashlib.sha256(json.dumps([mode,leads,reps,relationships],sort_keys=True).encode()).hexdigest()
+    
+    token = hashlib.sha256(
+        json.dumps(
+            [mode, high_priority_only, leads, reps, relationships],
+            sort_keys=True
+        ).encode()
+    ).hexdigest()
+
     return leads,reps,relationships,token
 
-def preview(mode='new',path=None):
+
+def preview(mode='new', path=None, high_priority_only=False):
     with connect(path) as conn:
         conn.execute('BEGIN')
-        leads,reps,relationships,token = snapshot(conn,mode)
-        return dict(mode=mode, token=token, rows=allocate(leads,reps,relationships))
+        leads, reps, relationships, token = snapshot(
+            conn, mode, high_priority_only
+        )
+        return dict(
+            mode=mode,
+            high_priority_only=high_priority_only,
+            token=token,
+            rows=allocate(leads, reps, relationships)
+        )
+
 
 def metrics(rows):
     assigned = [r for r in rows if r['rep_id'] is not None]
@@ -117,7 +142,16 @@ def approve(plan, confirmed=False, path=None):
     if confirmed is not True: raise ValueError('Manager confirmation required')
     with connect(path) as conn:
         conn.execute('BEGIN IMMEDIATE')
-        leads,reps,relationships,token = snapshot(conn,plan['mode'])
+        
+        high_priority_only = plan.get('high_priority_only', False)
+
+        if type(high_priority_only) is not bool:
+            raise ValueError('Invalid priority filter')
+
+        leads, reps, relationships, token = snapshot(
+            conn, plan['mode'], high_priority_only
+        )
+
         if token != plan['token']: raise ValueError('Preview is stale; generate a new plan')
         rows = allocate(leads,reps,relationships)
         if rows != plan['rows']: raise ValueError('Plan differs from current recommendation')
