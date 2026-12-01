@@ -1015,4 +1015,180 @@ else:
     modules={'Lead Inbox':'lead_inbox','Lead Intelligence':'intelligence','Smart Assignment':'assignment','Opportunities':'opportunities','AI Copilot':'copilot','Compliance Center':'compliance'}
     from importlib import import_module
     import_module('views.'+modules[page]).render()
+
+if page != 'Home':
+    st.html("""
+    <div id="pn-global-progress"></div>
+
+    <script>
+    (() => {
+        const bar = document.getElementById(
+            'pn-global-progress'
+        );
+
+        if (!bar) return;
+
+        if (window.pnGlobalCleanup) {
+            window.pnGlobalCleanup();
+        }
+
+        const main = document.querySelector(
+            '[data-testid="stMain"]'
+        ) || document.scrollingElement;
+
+        const reducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches;
+
+        const controller = new AbortController();
+        const signal = controller.signal;
+        const processed = new WeakSet();
+
+        const observer = new IntersectionObserver(
+            entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.remove(
+                            'pn-global-waiting'
+                        );
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.05 }
+        );
+
+        function activateAnimations() {
+            if (!bar.isConnected || reducedMotion) return;
+
+            
+const elements = main.querySelectorAll(
+    '[data-testid="stMetric"],' +
+    '[data-testid="stPlotlyChart"],' +
+    '[data-testid="stDataFrame"],' +
+    '[data-testid="stTable"]'
+);
+
+
+            elements.forEach((element, index) => {
+                if (processed.has(element)) return;
+                processed.add(element);
+
+                element.classList.add(
+                    'pn-global-reveal'
+                );
+
+                const rect = element.getBoundingClientRect();
+
+                if (rect.top > window.innerHeight) {
+                    element.classList.add(
+                        'pn-global-waiting'
+                    );
+
+                    element.style.transitionDelay =
+                        `${(index % 3) * 80}ms`;
+
+                    observer.observe(element);
+                }
+
+                if (element.dataset.testid === 'stMetric') {
+                    element.addEventListener(
+                        'pointermove', e => {
+                            if (e.pointerType !== 'mouse') return;
+
+                            const r =
+                                element.getBoundingClientRect();
+
+                            const x =
+                                (e.clientX-r.left)/r.width-0.5;
+
+                            const y =
+                                (e.clientY-r.top)/r.height-0.5;
+
+                            element.style.transform =
+                                `perspective(900px)
+                                rotateX(${-y*10}deg)
+                                rotateY(${x*10}deg)
+                                scale(1.025)`;
+                        }, {signal}
+                    );
+
+                    element.addEventListener(
+                        'pointerleave', () => {
+                            element.style.transform = '';
+                        }, {signal}
+                    );
+                }
+            });
+        }
+
+        function updateProgress() {
+            if (!bar.isConnected) {
+                cleanup();
+                return;
+            }
+
+            const distance =
+                main.scrollHeight-main.clientHeight;
+
+            const percent = distance > 0
+                ? main.scrollTop/distance*100 : 0;
+
+            bar.style.width =
+                Math.max(0,Math.min(100,percent))+'%';
+        }
+
+        const mutationObserver = new MutationObserver(() => {
+            if (!bar.isConnected) {
+                cleanup();
+                return;
+            }
+
+            activateAnimations();
+            updateProgress();
+        });
+
+        function cleanup() {
+            observer.disconnect();
+            mutationObserver.disconnect();
+            controller.abort();
+
+            main.querySelectorAll(
+                '.pn-global-reveal'
+            ).forEach(element => {
+                element.classList.remove(
+                    'pn-global-reveal',
+                    'pn-global-waiting'
+                );
+
+                element.style.transform = '';
+                element.style.transitionDelay = '';
+            });
+        }
+
+        window.pnGlobalCleanup = cleanup;
+
+        mutationObserver.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+
+        document.addEventListener(
+            'scroll', updateProgress,
+            {capture:true, signal}
+        );
+
+        window.addEventListener(
+            'resize', updateProgress, {signal}
+        );
+
+        requestAnimationFrame(() => {
+            activateAnimations();
+            updateProgress();
+        });
+
+    })();
+    </script>
+    """, unsafe_allow_javascript=True)
+
 st.divider(); st.caption('PharmaNexus AI • Explainable decisions • Fictional hackathon prototype')

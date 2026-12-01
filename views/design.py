@@ -5,6 +5,110 @@ from views.charts import count_figure, pipeline_figure, contribution_figure
 
 
 def style():
+
+    st.html("""
+    <style>
+
+    /* Global scroll reveal */
+    .pn-global-reveal {
+        transition:
+            opacity 0.65s ease,
+            translate 0.65s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    .pn-global-reveal.pn-global-waiting {
+        opacity: 0;
+        translate: 0 28px;
+    }
+
+    /* Premium metric cards */
+    [data-testid="stMetric"] {
+        transition:
+            transform 0.25s ease,
+            box-shadow 0.3s ease,
+            border-color 0.3s ease;
+    }
+
+    [data-testid="stMetric"]:hover {
+        box-shadow: 0 10px 35px #A855F755;
+        border-color: #A855F7 !important;
+    }
+
+    /* Premium table animations */
+    [data-testid="stDataFrame"],
+    [data-testid="stTable"] {
+        border-radius: 16px;
+        transition:
+            opacity 0.65s ease,
+            translate 0.65s ease,
+            scale 0.65s ease,
+            box-shadow 0.3s ease;
+    }
+
+    [data-testid="stDataFrame"].pn-global-waiting,
+    [data-testid="stTable"].pn-global-waiting {
+        opacity: 0;
+        translate: 0 30px;
+        scale: 0.96;
+    }
+
+    [data-testid="stDataFrame"]:hover,
+    [data-testid="stTable"]:hover {
+        box-shadow: 0 0 30px #A855F755;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-testid="stDataFrame"],
+        [data-testid="stTable"] {
+            transition: none !important;
+            scale: 1 !important;
+        }
+    }
+
+
+    /* Interactive chart panels */
+    [data-testid="stPlotlyChart"] {
+        border-radius: 18px;
+        transition: box-shadow 0.35s ease;
+    }
+
+    [data-testid="stPlotlyChart"]:hover {
+        box-shadow: 0 0 28px #A855F733;
+    }
+
+    /* Global scroll indicator */
+    #pn-global-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 4px;
+        width: 0;
+        background: linear-gradient(
+            90deg, #7C3AED, #A855F7, #C4B5FD
+        );
+        box-shadow: 0 0 15px #A855F7;
+        z-index: 999999;
+        pointer-events: none;
+        transition: width 0.1s linear;
+    }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+        .pn-global-reveal,
+        .pn-global-waiting,
+        [data-testid="stMetric"],
+        [data-testid="stPlotlyChart"],
+        #pn-global-progress {
+            transition: none !important;
+            opacity: 1 !important;
+            translate: none !important;
+            transform: none !important;
+        }
+    }
+
+    </style>
+    """)
+
     st.markdown("""
     <style>
 
